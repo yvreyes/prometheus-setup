@@ -111,9 +111,10 @@ No universal installer is provided yet. Apply manually and test incrementally:
 1. Back up the current `~/.config` directories.
 2. Copy or merge one application configuration at a time.
 3. Keep your local monitor, wallpaper, paths, and working keybindings.
-4. Validate Hyprland Lua configuration before restarting the session.
-5. Test Waybar, Rofi, Mako, Kitty, Hyprlock, and Neovim individually.
-6. Keep a working TTY or recovery session available while testing compositor changes.
+4. Restore executable permissions on helper scripts with `chmod +x ~/.config/hypr/scripts/*.sh ~/.config/waybar/scripts/*.sh`.
+5. Validate Hyprland Lua configuration before restarting the session.
+6. Test Waybar, Rofi, Mako, Kitty, Hyprlock, and Neovim individually.
+7. Keep a working TTY or recovery session available while testing compositor changes.
 
 For Neovim, back up `~/.config/nvim`, then copy the V2 `nvim/` directory to `~/.config/nvim`. Launch Neovim and run `:Lazy sync`. Install the external language tools required by your LSP, formatter, and linter configurations separately.
 
