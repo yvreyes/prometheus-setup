@@ -1,0 +1,68 @@
+* {
+    bg: #161821;
+    surface: #1e2132;
+    hover: #24283b;
+    border-color: #3b4252;
+    fg: #c6c8d1;
+    muted: #6b7089;
+    blue: #84a0c6;
+    blue-light: #a3b8ef;
+    font: "JetBrainsMono Nerd Font 12";
+}
+window {
+    width: 600px;
+    location: center;
+    anchor: center;
+    background-color: @bg;
+    border: 1px;
+    border-color: @border-color;
+    border-radius: 10px;
+    padding: 14px;
+}
+mainbox {
+    background-color: @bg;
+    spacing: 12px;
+    children: [ inputbar, listview ];
+}
+inputbar {
+    background-color: @surface;
+    border: 1px;
+    border-color: @border-color;
+    border-radius: 7px;
+    padding: 10px 12px;
+    spacing: 10px;
+    children: [ prompt, entry ];
+}
+prompt { background-color: transparent; text-color: @blue; }
+entry {
+    background-color: transparent;
+    text-color: @fg;
+    placeholder: "Search applications...";
+    placeholder-color: @muted;
+}
+listview {
+    background-color: @bg;
+    columns: 1;
+    lines: 7;
+    spacing: 4px;
+    fixed-height: false;
+    scrollbar: false;
+}
+element {
+    background-color: @bg;
+    text-color: @fg;
+    border-radius: 6px;
+    padding: 8px 10px;
+    spacing: 10px;
+}
+element selected {
+    background-color: @hover;
+    text-color: @blue-light;
+}
+element-icon { background-color: transparent; size: 22px; }
+element-text {
+    background-color: transparent;
+    text-color: inherit;
+    vertical-align: 0.5;
+}
+scrollbar { background-color: @bg; handle-color: @border-color; }
