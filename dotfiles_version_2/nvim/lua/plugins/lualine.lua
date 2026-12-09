@@ -2,15 +2,11 @@ return {
     {
         "nvim-lualine/lualine.nvim",
         event = "VeryLazy",
-        dependencies = {
-            "nvim-tree/nvim-web-devicons",
-        },
+        dependencies = { "nvim-tree/nvim-web-devicons" },
         opts = {
             options = {
-                theme = "iceberg_dark",
-                globalstatus = true,
-                section_separators = "",
-                component_separators = "|",
+                theme = "iceberg_dark", globalstatus = true,
+                section_separators = "", component_separators = "|",
             },
             sections = {
                 lualine_a = { "mode" },
