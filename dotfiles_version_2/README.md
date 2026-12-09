@@ -1,26 +1,27 @@
-# Prometheus — Dotfiles V2 (Iceberg)
+# Prometheus — Dotfiles V2 (Iceberg Edition)
 
-Version 2 of my personal Arch Linux / Hyprland workstation configuration.
+V2 of my personal Arch Linux developer workstation. This branch preserves the actual configurations from my working machine and applies a consistent Iceberg visual system.
 
-**Theme:** Iceberg  
-**Direction:** minimal, cool-toned, keyboard-driven, performance-first.
+**Design:** minimal, cool-toned, keyboard-driven, performance-first.  
+**Desktop:** Hyprland (Lua configuration), Waybar at the top, existing blue wallpaper, Dwindle tiling.  
+**Editor:** Neovim with lazy.nvim and the Iceberg colorscheme.
 
-## Design principles
+## Principles
 
-- Keep the existing blue-toned wallpaper.
-- Keep Waybar at the top.
-- Prefer keyboard-driven workflows and simple layouts.
+- Keep the desktop minimal and responsive.
 - Disable unnecessary blur, shadows, and animations.
-- Use Iceberg colors consistently across Hyprland, Kitty, Rofi, and Mako.
-- Preserve existing monitor, input, workspace, keybinding, and script behavior when migrating.
+- Keep Waybar at the top and retain the existing wallpaper.
+- Use Iceberg colors consistently across Hyprland, Kitty, Waybar, Rofi, Mako, and Neovim.
+- Preserve machine-specific monitor, keybinding, startup, and script behavior.
+- Keep the Neovim plugin lockfile so plugin revisions can be reproduced.
 
-## Theme palette
+## Iceberg palette
 
-| Role | Color |
+| Role | Hex |
 |---|---|
 | Background | `#161821` |
 | Surface | `#1E2132` |
-| Elevated surface | `#24283B` |
+| Hover | `#24283B` |
 | Border | `#3B4252` |
 | Foreground | `#C6C8D1` |
 | Muted | `#6B7089` |
@@ -28,58 +29,108 @@ Version 2 of my personal Arch Linux / Hyprland workstation configuration.
 | Light blue | `#A3B8EF` |
 | Red | `#E27878` |
 
-## Components
-
-- **Hyprland:** modular Lua configuration; restrained decoration and no visual effects by default.
-- **Waybar:** top-positioned compact status bar.
-- **Kitty:** opaque Iceberg terminal.
-- **Rofi:** centered application launcher with a floating search field.
-- **Mako:** single notification daemon, Iceberg colors.
-- **Hyprlock:** minimal clock and password prompt, retaining the user's wallpaper.
-- **Neovim:** existing Neovim configuration remains independently managed; this version should match its Iceberg colors rather than replace it.
-
-## Repository layout
+## Repository structure
 
 ```text
 dotfiles_version_2/
 ├── README.md
 ├── hypr/
+│   ├── hyprland.lua
+│   ├── hypridle.conf
+│   ├── hyprpaper.conf
+│   ├── hyprlock.conf
 │   ├── modules/
+│   │   ├── monitors.lua
+│   │   ├── env.lua
+│   │   ├── layout.lua
+│   │   ├── misc.lua
+│   │   ├── input.lua
+│   │   ├── windowrules.lua
+│   │   ├── binds.lua
+│   │   ├── autostart.lua
 │   │   └── decorations.lua
-│   └── hyprlock.conf
-├── kitty/
-│   └── kitty.conf
-├── mako/
-│   └── config
+│   └── scripts/
+│       ├── clipboard.sh
+│       ├── screenshot-full.sh
+│       ├── screenshot-region.sh
+│       └── screenshot-copy.sh
+├── waybar/
+│   └── scripts/
+│       ├── config.jsonc
+│       ├── style.css
+│       ├── launch.sh
+│       └── gpu.sh
+├── kitty/kitty.conf
 ├── rofi/
 │   ├── config.rasi
 │   └── iceberg.rasi
-└── waybar/
-    └── style.css
+├── mako/config
+└── nvim/
+    ├── init.lua
+    ├── lazy-lock.json
+    └── lua/
+        ├── config/
+        └── plugins/
 ```
 
-## Installation
+## Neovim
 
-These files are reference configurations, not a blind system installer.
+The Neovim configuration is included as it exists in my working setup:
 
-1. Back up the matching files under `~/.config`.
-2. Review each file and merge it with the existing working configuration.
-3. Keep machine-specific settings (monitor names, wallpaper paths, keybindings, startup commands, and scripts) from the local setup.
-4. Validate each component before restarting the session.
+- **Plugin manager:** lazy.nvim
+- **Colorscheme:** iceberg.vim
+- **Navigation:** Telescope, Neo-tree
+- **Syntax:** nvim-treesitter
+- **LSP:** Mason, mason-lspconfig, nvim-lspconfig
+- **Completion:** blink.cmp, LuaSnip, friendly-snippets
+- **Git:** gitsigns, vim-fugitive
+- **Statusline:** lualine
+- **Editing:** nvim-autopairs, conform.nvim, nvim-lint
+- **Other:** which-key, toggleterm, alpha-nvim, ascii.nvim
 
-Do not overwrite the full Hyprland entry point with this directory. Integrate the decoration module into the existing modular Lua setup.
+The `nvim/lazy-lock.json` file records the plugin revisions from the uploaded configuration. External language servers, formatters, linters, Treesitter parsers, and system packages are not bundled in this repository.
+
+## Machine-specific settings
+
+This is a personal workstation configuration, not a universal drop-in configuration.
+
+Review these values before applying it on another machine:
+
+- Monitor name and mode in `hypr/modules/monitors.lua` (currently DP-1, 1920x1080 at 180 Hz).
+- Wallpaper path in `hypr/hyprpaper.conf` and `hypr/hyprlock.conf` (currently `/home/yuri/Pictures/Wallpapers/clods.png`).
+- Application names and keybindings in `hypr/modules/binds.lua`.
+- User-specific paths and executable availability in scripts.
+- Waybar module dependencies such as NetworkManager applet, Blueman, pavucontrol, wlogout, and GPU sysfs telemetry.
+
+The current autostart module launches Awww, while a Hyprpaper configuration is also present. Select and configure the wallpaper daemon you actually use before treating this as a clean-machine install. Do not start both wallpaper daemons unintentionally.
+
+## Safe installation workflow
+
+No universal installer is provided yet. Apply manually and test incrementally:
+
+1. Back up the current `~/.config` directories.
+2. Copy or merge one application configuration at a time.
+3. Keep your local monitor, wallpaper, paths, and working keybindings.
+4. Validate Hyprland Lua configuration before restarting the session.
+5. Test Waybar, Rofi, Mako, Kitty, Hyprlock, and Neovim individually.
+6. Keep a working TTY or recovery session available while testing compositor changes.
+
+For Neovim, back up `~/.config/nvim`, then copy the V2 `nvim/` directory to `~/.config/nvim`. Launch Neovim and run `:Lazy sync`. Install the external language tools required by your LSP, formatter, and linter configurations separately.
 
 ## Validation checklist
 
-- [ ] Confirm Hyprland Lua module loads without errors.
-- [ ] Confirm Waybar stays at the top and all modules resolve.
-- [ ] Launch Rofi with `rofi -show drun`.
-- [ ] Confirm Kitty uses the Iceberg palette.
-- [ ] Confirm Mako is the only active notification daemon.
-- [ ] Test lock and unlock before relying on Hyprlock.
-- [ ] Verify wallpaper, monitor settings, keybindings, clipboard and screenshot scripts.
-- [ ] Compare the result against the existing Neovim Iceberg theme.
+- [ ] Hyprland Lua modules load without errors.
+- [ ] Monitor mode and workspace placement are correct.
+- [ ] Dwindle layout and keybindings still work.
+- [ ] Wallpaper daemon is configured exactly once.
+- [ ] Waybar launches from `waybar/scripts/launch.sh` and stays at the top.
+- [ ] Rofi opens with the centered Iceberg launcher.
+- [ ] Mako is the only notification daemon.
+- [ ] Hyprlock locks and unlocks successfully.
+- [ ] Kitty uses the Iceberg palette.
+- [ ] Neovim loads all plugins from the lockfile.
+- [ ] LSP, completion, formatting, linting, Treesitter, and Git features are tested.
 
-## Notes
+## Versioning
 
-This is a versioned evolution of the Prometheus workstation. The original repository documentation and V1 remain unchanged on `main`. Machine-specific values should be reviewed before applying on another computer.
+The original V1 remains on `main`. This V2 work is isolated on the `dotfiles_version_2` branch until it has been reviewed and tested on the workstation.
