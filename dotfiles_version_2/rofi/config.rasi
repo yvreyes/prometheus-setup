@@ -1,0 +1,16 @@
+configuration {
+    modi: "drun,run,window";
+    show-icons: true;
+    font: "JetBrainsMono Nerd Font 12";
+    drun-display-format: "{name}";
+    display-drun: " Apps ";
+    display-run: " Run ";
+    display-window: " Windows ";
+    sidebar-mode: false;
+    matching: "normal";
+    sort: true;
+    hover-select: false;
+    kb-cancel: "Escape,Control+g";
+    kb-accept-entry: "Return";
+}
+@theme "iceberg.rasi"
